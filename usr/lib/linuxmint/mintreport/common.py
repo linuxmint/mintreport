@@ -7,7 +7,6 @@ from pathlib import Path
 
 DATA_DIR = "/usr/share/linuxmint/mintreport"
 INFO_DIR = os.path.join(DATA_DIR, "reports")
-TMP_DIR = "/tmp/mintreport"
 
 class InfoReportContainer():
     def __init__(self, uuid, path):
