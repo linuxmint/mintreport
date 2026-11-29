@@ -30,7 +30,7 @@ from gpu import GPUListWidget
 setproctitle.setproctitle("mintreport")
 _ = xapp.util.l10n("mintreport")
 
-TMP_DIR = "/tmp/mintreport"
+TMP_DIR = os.path.join(GLib.get_user_cache_dir(), "mintreport")
 TMP_INFO_DIR = os.path.join(TMP_DIR, "reports")
 TMP_INXI_FILE = os.path.join(TMP_DIR, "inxi")
 
@@ -165,10 +165,9 @@ class MintReportWindow():
         self.application = application
         self.settings = Gio.Settings(schema_id="com.linuxmint.report")
 
-        os.system("mkdir -p %s" % TMP_DIR)
-        os.system("rm -rf %s/*" % TMP_DIR)
-        os.system("mkdir -p %s" % UNPACK_DIR)
-        os.system("cp -R %s/* %s/" % (DATA_DIR, TMP_DIR))
+        shutil.rmtree(TMP_DIR, ignore_errors=True)
+        os.makedirs(UNPACK_DIR)
+        shutil.copytree(DATA_DIR, TMP_DIR, dirs_exist_ok=True)
 
         # Create a CSS provider
         css_provider = Gtk.CssProvider()
@@ -517,7 +516,7 @@ class MintReportWindow():
 
     def upload_inxi_info(self, button):
         try:
-            output = subprocess.check_output("pastebin %s" % TMP_INXI_FILE, shell=True).decode("UTF-8")
+            output = subprocess.check_output(["pastebin", TMP_INXI_FILE]).decode("UTF-8")
             link = output.rstrip('\x00').strip() # Remove ASCII null termination with \x00
             if not link:
                 raise()
@@ -692,7 +691,8 @@ class MintReportWindow():
         self.pastebin_button.set_sensitive(False)
         self.buffer.set_language(self.language_manager.get_language(""))
         self.buffer.set_text("")
-        os.system("rm -rf %s/*" % UNPACK_DIR)
+        shutil.rmtree(UNPACK_DIR, ignore_errors=True)
+        os.makedirs(UNPACK_DIR)
         model, iter = selection.get_selected()
         if iter is not None:
             report = model.get_value(iter, COL_CRASH_OBJECT)
@@ -714,7 +714,7 @@ class MintReportWindow():
 
         # Produce an Inxi report
         if os.path.exists(TMP_INXI_FILE):
-            os.system("cp %s Inxi" % TMP_INXI_FILE)
+            shutil.copyfile(TMP_INXI_FILE, "Inxi")
 
         executable_path = report.executable
 
@@ -794,7 +794,7 @@ class MintReportWindow():
         self.pastebin_button.set_sensitive(True)
 
     def on_button_browse_crash_report_clicked(self, button):
-        os.system("xdg-open %s" % TMP_DIR)
+        subprocess.call(["xdg-open", TMP_DIR])
 
     def on_button_open_bugtracker_clicked(self, button):
         os.system("xdg-open %s" % self.bugtracker)
