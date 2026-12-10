@@ -647,9 +647,14 @@ class MintReportWindow():
                         ignored_uuids.append(report.uuid)
                         self.settings.set_strv("ignored-reports", ignored_uuids)
                         self.num_info_found -= 1
+                        index = model.get_path(iter).get_indices()[0]
                         model.remove(iter)
                         if self.num_info_found == 0:
                             self.show_info_reports()
+                        else:
+                            # Select the report which took its place, or the new last one
+                            index = min(index, self.num_info_found - 1)
+                            self.treeview_info.get_selection().select_path(Gtk.TreePath(index))
 
     @xt.run_idle
     def load_crashes(self):
