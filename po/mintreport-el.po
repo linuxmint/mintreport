@@ -8,15 +8,15 @@ msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: 2026-11-12 13:58+0000\n"
-"PO-Revision-Date: 2026-11-21 10:49+0000\n"
+"PO-Revision-Date: 2026-12-11 00:49+0000\n"
 "Last-Translator: Dimitris Spentzos <Unknown>\n"
 "Language-Team: Greek <el@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:00+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:48+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 "Language: el\n"
 
 #: usr/lib/linuxmint/mintreport/app.py:133
@@ -151,8 +151,8 @@ msgid ""
 "The debug symbols are missing for %(program)s.\n"
 "Please install %(package)s."
 msgstr ""
-"Τα σύμβολα αποσφαλμάτωσης λείπουν για το %(program)s\n"
-"Παρακαλούμε εγκαταστήστε το %(package)s"
+"Απουσιάζουν το σύμβολα αποσφαλμάτωσης για το «%(program)s».\n"
+"Εγκαταστήστε το %(package)s."
 
 #: usr/lib/linuxmint/mintreport/app.py:744
 #, python-format
@@ -161,9 +161,9 @@ msgid ""
 "If you want to generate a stack trace for this crash report, please "
 "reinstall it."
 msgstr ""
-"Το πακέτο που παρέχει %s δεν μπορεί να βρεθεί.\n"
-"Αν θέλετε να δημιουργήσετε ένα ίχνος στοίβας για αυτήν την αναφορά "
-"συντριβής, παρακαλούμε επανεγκαταστήστε την."
+"Δεν ήταν δυνατή η εύρεση του πακέτου που παρέχει το «%s».\n"
+"Εάν θέλετε να δημιουργήσετε ένα ίχνος στοίβας για αυτήν την αναφορά "
+"κατάρρευσης, εγκαταστήστε το εκ νέου."
 
 #: usr/lib/linuxmint/mintreport/app.py:772
 msgid ""
@@ -175,9 +175,9 @@ msgid ""
 msgstr ""
 "Οι κεφαλίδες ή τα δυαδικά αρχεία που είναι εγκατεστημένα στο σύστημά σας δεν "
 "ταιριάζουν με τον κώδικα που εκτελέστηκε κατά τη διάρκεια της κατάρρευσης.\n"
-"Πιθανότατα αναβαθμίστηκαν από τότε.\n"
-"Ένα ίχνος στοίβας είναι διαθέσιμο στα 'Τοπικά αρχεία', αλλά το περιεχόμενό "
-"του είναι πιθανώς ανακριβές."
+"Πιθανότατα έχουν αναβαθμιστεί έκτοτε.\n"
+"Ένα ίχνος στοίβας είναι διαθέσιμο στα «Τοπικά αρχεία», αλλά το περιεχόμενό "
+"του είναι μάλλον ανακριβές."
 
 #: usr/lib/linuxmint/mintreport/bios.py:22
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:10
@@ -237,7 +237,7 @@ msgstr "Λειτουργία Secure Boot"
 
 #: usr/lib/linuxmint/mintreport/bios.py:52
 msgid "Setup Mode (keys not enrolled)"
-msgstr "Λειτουργία Setup (τα πλήκτρα δεν έχουν εγγραφεί)"
+msgstr "Λειτουργία διαμόρφωσης (μη καταχωρισμένα κλειδιά)"
 
 #: usr/lib/linuxmint/mintreport/bios.py:54
 msgid "User Mode (normal)"
@@ -262,7 +262,7 @@ msgstr "Όνομα"
 #: usr/lib/linuxmint/mintreport/gpu.py:190
 #: usr/lib/linuxmint/mintreport/gpu.py:216
 msgid "Disabled (Software rendering)"
-msgstr "Απενεργοποιημένο (Απόδοση λογισμικού)"
+msgstr "Απενεργοποιημένο (Απεικόνιση μέσω λογισμικού)"
 
 #: usr/lib/linuxmint/mintreport/gpu.py:200
 msgid "Default GPU"
@@ -274,16 +274,16 @@ msgstr "Επιτάχυνση υλικού"
 
 #: usr/lib/linuxmint/mintreport/gpu.py:222
 msgid "PCI ID"
-msgstr "PCI ID"
+msgstr "Αναγνωριστικό PCI"
 
 #: usr/lib/linuxmint/mintreport/gpu.py:223
 #: usr/lib/linuxmint/mintreport/pci.py:306
 msgid "Driver"
-msgstr "Οδηγός υλικού"
+msgstr "Πρόγραμμα οδήγησης"
 
 #: usr/lib/linuxmint/mintreport/gpu.py:225
 msgid "Driver Version"
-msgstr "Έκδοη οδηγού"
+msgstr "Έκδοση προγράμματος οδήγησης"
 
 #: usr/lib/linuxmint/mintreport/gpu.py:230
 msgid "Video Playback"
@@ -325,7 +325,7 @@ msgstr "Το αναγνωριστικό της συσκευής αντιγράφ
 
 #: usr/lib/linuxmint/mintreport/pci.py:362
 msgid "Device information copied"
-msgstr "Οι πληροφορίες της συσκευής αντιγράφηκαν"
+msgstr "Οι πληροφορίες συσκευής αντιγράφηκαν"
 
 #: usr/lib/linuxmint/mintreport/pci.py:362
 msgid "The device information was copied into your clipboard."
@@ -333,27 +333,27 @@ msgstr "Οι πληροφορίες της συσκευής αντιγράφηκ
 
 #: usr/lib/linuxmint/mintreport/tray.py:58
 msgid "Show System Reports"
-msgstr "Εμφάνιση Αναφορών Συστήματος"
+msgstr "Εμφάνιση αναφορών συστήματος"
 
 #: usr/lib/linuxmint/mintreport/tray.py:136
 msgid "Some system reports require your attention"
-msgstr "Μερικές αναφορές συστήματος απαιτούν τη προσοχή σας"
+msgstr "Ορισμένες αναφορές συστήματος απαιτούν την προσοχή σας"
 
 #: usr/lib/linuxmint/mintreport/tray.py:146
 msgid "System Snapshots"
-msgstr "Στιγμιότυπα Συστήματος"
+msgstr "Στιγμιότυπα συστήματος"
 
 #: usr/lib/linuxmint/mintreport/tray.py:146
 msgid "A Timeshift system snapshot is being created."
-msgstr "Ένα στιγμιότυπο συστήματος Timeshift δημιουργείται."
+msgstr "Δημιουργείται ένα στιγμιότυπο συστήματος με το Timeshift."
 
 #: usr/lib/linuxmint/mintreport/tray.py:147
 msgid "Automatic Updates"
-msgstr "Αυτόματες Ενημερώσεις"
+msgstr "Αυτόματες ενημερώσεις"
 
 #: usr/lib/linuxmint/mintreport/tray.py:147
 msgid "Automatic updates are being installed."
-msgstr "Γίνεται εγκατάσταση αυτόματων ενημερώσεων"
+msgstr "Γίνεται εγκατάσταση αυτόματων ενημερώσεων."
 
 #: usr/lib/linuxmint/mintreport/usb.py:40
 #, python-format
@@ -371,13 +371,13 @@ msgstr "Ταχύτητα"
 
 #: usr/lib/linuxmint/mintreport/usb.py:176
 msgid "Power"
-msgstr "Ενέργεια"
+msgstr "Ισχύς"
 
 #: usr/lib/linuxmint/mintreport/usb.py:267
 #, python-format
 msgid "USB %(version)s controller (Bus #%(number)s) – Max speed: %(speed)s"
 msgstr ""
-"USB %(version)s controller (Bus #%(number)s) – Μέγιστη ταχύτητα: %(speed)s"
+"Ελεγκτής USB %(version)s (Δίαυλος #%(number)s) – Μέγιστη ταχύτητα: %(speed)s"
 
 #: usr/lib/linuxmint/mintreport/usb.py:285
 #: usr/lib/linuxmint/mintreport/usb.py:288
@@ -388,7 +388,7 @@ msgstr "%d mA"
 #: usr/lib/linuxmint/mintreport/usb.py:336
 #, python-format
 msgid "%s mA max"
-msgstr "%s mA max"
+msgstr "%s mA (μέγιστο)"
 
 #: usr/lib/linuxmint/mintreport/usb.py:355
 msgid "The ID of the device was copied into your clipboard."
@@ -403,11 +403,11 @@ msgstr "Αντιμετώπιση προβλημάτων"
 #: generate_desktop_files:54 generate_desktop_files:68
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:13
 msgid "System Reports"
-msgstr "Αναφορές Συστήματος"
+msgstr "Αναφορές συστήματος"
 
 #: generate_desktop_files:54
 msgid "Troubleshooting Tool"
-msgstr "Εργαλείο Αντιμετώπισης Προβλημάτων"
+msgstr "Εργαλείο αντιμετώπισης προβλημάτων"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:1
 msgid "Copy"
@@ -418,7 +418,7 @@ msgid ""
 "Copy to clipboard (code tags are added to make it easy to paste the system "
 "information into the forums)"
 msgstr ""
-"Αντιγραφή στο πρόχειρο (Θα προστεθούν ετικέτες κώδικα για να γίνει εύκολη η "
+"Αντιγραφή στο πρόχειρο (θα προστεθούν ετικέτες κώδικα για να γίνει εύκολη η "
 "επικόλληση των πληροφοριών συστήματος σε φόρουμ)"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:3
@@ -451,7 +451,7 @@ msgstr "PCI"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:11
 msgid "Running system checks..."
-msgstr "Εκτελούνται έλεγχοι συστήματος.."
+msgstr "Εκτέλεση ελέγχων συστήματος..."
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:12
 msgid "No problems were detected"
@@ -459,14 +459,14 @@ msgstr "Δεν εντοπίστηκαν προβλήματα"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:14
 msgid "Crash reports are not available"
-msgstr "Δεν υπάρχουν διαθέσιμες αναφορές κατάρρευσης"
+msgstr "Δεν διατίθενται αναφορές κατάρρευσης"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:15
 msgid ""
 "To enable crash reporting, install systemd-coredump and reboot your computer."
 msgstr ""
 "Για να ενεργοποιήσετε την αναφορά καταρρεύσεων, εγκαταστήστε το systemd-"
-"coredump και κάνε επανεκκίνηση στον υπολογιστή σας."
+"coredump και επανεκκινήστε τον υπολογιστή σας."
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:16
 msgid "Crash Reports"
@@ -474,20 +474,20 @@ msgstr "Αναφορές σφαλμάτων"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:17
 msgid "Stack Trace"
-msgstr "Παρακολούθηση στοίβας"
+msgstr "Ίχνος στοίβας"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:18
 msgid ""
 "When seeking help, check for existing bug reports, pastebin the trace, share "
 "crash.tar.gz (from Local Files) and explain how to reproduce the crash."
 msgstr ""
-"Όταν αναζητείτε βοήθεια, ελέγξτε τις υπάρχουσες αναφορές σφαλμάτων, pastebin "
-"το ίχνος, μοιραστείτε το crash.tar.gz (από τα τοπικά αρχεία) και εξηγήστε "
-"πώς να αναπαραγάγετε τη συντριβή."
+"Όταν αναζητάτε βοήθεια, ελέγξτε τις υπάρχουσες αναφορές σφαλμάτων, "
+"αντιγράψτε το ίχνος σε μια υπηρεσία pastebin, μοιραστείτε το crash.tar.gz "
+"(από τα τοπικά αρχεία) και εξηγήστε πώς μπορεί να αναπαραχθεί η κατάρρευση."
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:19
 msgid "Local Files"
-msgstr "Τοπικά Αρχεία"
+msgstr "Τοπικά αρχεία"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:20
 msgid "Open the directory containing crash.tar.gz and its content."
@@ -496,7 +496,7 @@ msgstr ""
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:21
 msgid "Bug Tracker"
-msgstr "Ιχνηλάτης Σφαλμάτων"
+msgstr "Ιχνηλάτης σφαλμάτων"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:22
 msgid "Find the most appropriate bug tracker."
@@ -508,7 +508,7 @@ msgstr "Pastebin"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:24
 msgid "Upload the trace to the Internet."
-msgstr "Ανεβάστε το ίχνος στο Διαδίκτυο."
+msgstr "Μεταφορτώστε το ίχνος στο διαδίκτυο."
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:25
 msgid ""
@@ -517,8 +517,8 @@ msgid ""
 "problem."
 msgstr ""
 "Οι προγραμματιστές πρέπει να γνωρίζουν πού αποτυγχάνει ο κώδικας ή πώς να "
-"αναπαράγει το ζήτημα. Να παρέχετε πάντα ένα ίχνος και αξιόπιστες οδηγίες για "
-"να ενεργοποιήσετε/παρατηρήσετε το πρόβλημα."
+"αναπαραγάγουν το ζήτημα. Να παρέχετε πάντα ένα ίχνος και αξιόπιστες οδηγίες "
+"για την πρόκληση/παρατήρηση του προβλήματος."
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:27
 msgid "Refresh"
@@ -526,24 +526,26 @@ msgstr "Ανανέωση"
 
 #: usr/share/linuxmint/mintreport/reports/045_xappstatusapplet-missing/MintReportInfo.py:17
 msgid "Add the XApp Status applet"
-msgstr "Προσθέστε τη μικροεφαρμογή XApp Status"
+msgstr "Προσθήκη της μικροεφαρμογής XApp Status"
 
 #: usr/share/linuxmint/mintreport/reports/045_xappstatusapplet-missing/MintReportInfo.py:37
 msgid ""
 "The XApp Status applet allows applications to provide a tray icon without "
 "rendering glitches and with support for HiDPI and symbolic icons."
 msgstr ""
-"Η μικροεφαρμογή XApp Status επιτρέπει στις εφαρμογές να έχουνε εικόνα στο "
-"μενού χωρίς κολλήματα στην εμφάνιση και με υποστήριξη για HiDPI και "
-"συμβολικές εικόνες."
+"Η μικροεφαρμογή XApp Status επιτρέπει στις εφαρμογές να προσθέτουν ένα "
+"εικονίδιο συστήματος χωρίς προβλήματα απεικόνισης και με υποστήριξη για "
+"HiDPI και συμβολικά εικονίδια."
 
 #: usr/share/linuxmint/mintreport/reports/045_xappstatusapplet-missing/MintReportInfo.py:39
 msgid "Right-click the panel and choose 'Add to Panel'."
-msgstr "Κάντε δεξί κλικ στον πίνακα και επιλέξτε 'Πρόσθεσε στον πίνακα'"
+msgstr ""
+"Κάντε δεξί κλικ στη γραμμή συστήματος και επιλέξτε «Προσθήκη στη γραμμή "
+"συστήματος»."
 
 #: usr/share/linuxmint/mintreport/reports/045_xappstatusapplet-missing/MintReportInfo.py:46
 msgid "Add the XApp Status applet to the panel"
-msgstr "Προσθέστε τη μικροεφαρμογή XApp Status στον πίνακα"
+msgstr "Προσθήκη της μικροεφαρμογής XApp Status στη γραμμή συστήματος"
 
 #: usr/share/linuxmint/mintreport/reports/050_install-media-codecs/MintReportInfo.py:16
 msgid "Install multimedia codecs"
@@ -554,46 +556,47 @@ msgid ""
 "Multimedia codecs are required to play some video formats and to properly "
 "render some websites."
 msgstr ""
-"Οι αποκωδικοποιητές πολυμέσων είναι απαραίτητοι για να παίξετε μερικές "
-"μορφές βίντεο και για σωστή εμφάνιση μερικών ιστοσελίδων."
+"Οι αποκωδικοποιητές πολυμέσων είναι απαραίτητοι για την αναπαραγωγή "
+"ορισμένων μορφών βίντεο και για τη σωστή απεικόνιση ορισμένων ιστοτόπων."
 
 #: usr/share/linuxmint/mintreport/reports/050_install-media-codecs/MintReportInfo.py:36
 msgid "Install the Multimedia Codecs"
-msgstr "Εγκατάσταση των Αποκωδικοποιητών Πολυμέσων"
+msgstr "Εγκατάσταση των αποκωδικοποιητών πολυμέσων"
 
 #: usr/share/linuxmint/mintreport/reports/060_timeshift-no-setup/MintReportInfo.py:17
 msgid "Set up the system restore utility"
-msgstr "Ρυθμίστε το εργαλείο επαναφοράς συστήματος"
+msgstr "Ρύθμιση του εργαλείου επαναφοράς συστήματος"
 
 #: usr/share/linuxmint/mintreport/reports/060_timeshift-no-setup/MintReportInfo.py:31
 msgid "Linux Mint provides a system restore utility called Timeshift."
 msgstr ""
-"Το Linux Mint παρέχει ένα εργαλείο επαναφοράς συστήματος, το Timeshift."
+"Το Linux Mint παρέχει ένα εργαλείο επαναφοράς συστήματος, που ονομάζεται "
+"«Timeshift»."
 
 #: usr/share/linuxmint/mintreport/reports/060_timeshift-no-setup/MintReportInfo.py:32
 msgid ""
 "Thanks to Timeshift you can take snapshots of the system, either manually or "
 "automatically."
 msgstr ""
-"Χάρη στο Timeshift μπορείτε να πάρετε στιγμιότυπα του συστήματος, είτε "
-"χειροκίνητα είτε αυτόματα."
+"Χάρη στο Timeshift, μπορείτε να δημιουργείτε στιγμιότυπα του συστήματος, "
+"είτε χειροκίνητα είτε αυτόματα."
 
 #: usr/share/linuxmint/mintreport/reports/060_timeshift-no-setup/MintReportInfo.py:33
 msgid ""
 "If something goes wrong you can then restore your operating system from a "
 "previously saved snapshot."
 msgstr ""
-"Αν οτιδήποτε πάει στραβά, μπορείτε να επαναφέρετε το λειτουργικό σας σύστημα "
-"από ένα ήδη αποθηκευμένο στιγμιότυπο."
+"Εάν κάτι πάει στραβά, μπορείτε να επαναφέρετε το λειτουργικό σας σύστημα από "
+"ένα παλαιότερο στιγμιότυπο."
 
 #: usr/share/linuxmint/mintreport/reports/060_timeshift-no-setup/MintReportInfo.py:39
 msgid "Launch Timeshift"
-msgstr "Εκκίνηση Timeshift"
+msgstr "Εκκίνηση του Timeshift"
 
 #: usr/share/linuxmint/mintreport/reports/070_new-release/MintReportInfo.py:18
 #: usr/share/linuxmint/mintreport/reports/071_new_major_release/MintReportInfo.py:17
 msgid "A new version of Linux Mint is available"
-msgstr "Μια νέα έκδοση του Linux Mint είναι διαθέσιμη"
+msgstr "Διατίθεται μια νέα έκδοση του Linux Mint"
 
 #: usr/share/linuxmint/mintreport/reports/070_new-release/MintReportInfo.py:48
 #: usr/share/linuxmint/mintreport/reports/071_new_major_release/MintReportInfo.py:50
@@ -605,48 +608,50 @@ msgstr "Επισκεφθείτε το %s για τις πιο πρόσφατες
 #: usr/share/linuxmint/mintreport/reports/071_new_major_release/MintReportInfo.py:56
 #, python-format
 msgid "Upgrade to %s"
-msgstr "Αναβάθμιση σε %s"
+msgstr "Αναβάθμιση στο %s"
 
 #: usr/share/linuxmint/mintreport/reports/080_release-eol/MintReportInfo.py:49
 msgid "Your version of Linux Mint will soon reach End-Of-Life (EOL)"
 msgstr ""
-"Η έκδοσή σας του Linux Mint σύντομα θα φτάσει το τέλος υποστήριξής της (EOL)"
+"Η έκδοση του Linux Mint που χρησιμοποιείτε θα φτάσει σύντομα το τέλος "
+"υποστήριξής της (EOL)"
 
 #: usr/share/linuxmint/mintreport/reports/080_release-eol/MintReportInfo.py:50
 #, python-brace-format
 msgid "It will stop receiving support and updates in a day."
 msgid_plural "It will stop receiving support and updates in {num_days} days."
-msgstr[0] "Θα σταματήσει να δέχεται υποστήριξη και ενημερώσεις σε μια ημέρα."
+msgstr[0] ""
+"Θα σταματήσει να λαμβάνει υποστήριξη και ενημερώσεις σε μία ημέρα."
 msgstr[1] ""
-"Θα σταματήσει να δέχεται υποστήριξη και ενημερώσεις σε {num_days} ημέρες."
+"Θα σταματήσει να λαμβάνει υποστήριξη και ενημερώσεις σε {num_days} ημέρες."
 
 #: usr/share/linuxmint/mintreport/reports/080_release-eol/MintReportInfo.py:54
 msgid "Your version of Linux Mint is no longer supported"
-msgstr "Η έκδοσή σας του Linux Mint δεν υποστηρίζεται πλέον"
+msgstr "Η έκδοση του Linux Mint που χρησιμοποιείτε δεν υποστηρίζεται πλέον"
 
 #: usr/share/linuxmint/mintreport/reports/080_release-eol/MintReportInfo.py:55
 #, python-brace-format
 msgid "It reached End-Of-Life (EOL) yesterday."
 msgid_plural "It reached End-Of-Life (EOL) {num_days} days ago."
 msgstr[0] "Έφτασε το τέλος υποστήριξής της (EOL) χθες."
-msgstr[1] "Έφτασε το τέλος υποστήριξής της (EOL) πριν {num_days} ημέρες."
+msgstr[1] "Έφτασε το τέλος υποστήριξής της (EOL) πριν από {num_days} ημέρες."
 
 #: usr/share/linuxmint/mintreport/reports/080_release-eol/MintReportInfo.py:66
 #, python-format
 msgid "Visit %s to find information about newer releases."
-msgstr "Επισκεφθείτε το %s για να βρείτε πληροφορίες για νεότερες εκδόσεις."
+msgstr "Επισκεφθείτε το %s για πληροφορίες σχετικά με τις νεότερες εκδόσεις."
 
 #: usr/share/linuxmint/mintreport/reports/100_usrmerge-not-done/MintReportInfo.py:14
 msgid "Perform usrmerge conversion"
-msgstr "Εφαρμογή μετατροπής usrmerge"
+msgstr "Εκτέλεση μετατροπής usrmerge"
 
 #: usr/share/linuxmint/mintreport/reports/100_usrmerge-not-done/MintReportInfo.py:39
 msgid "We recommend you convert your system with usrmerge."
-msgstr "Προτείνουμε να μετατρέψετε το σύστημα σας με usrmerge."
+msgstr "Προτείνουμε να μετατρέψετε το σύστημά σας με το usrmerge."
 
 #: usr/share/linuxmint/mintreport/reports/100_usrmerge-not-done/MintReportInfo.py:40
 msgid "This is done already for new installations of Linux Mint."
-msgstr "Αυτό γίνεται ήδη για νέες εγκαταστάσεις του Linux Mint."
+msgstr "Αυτό γίνεται ήδη για τις νέες εγκαταστάσεις του Linux Mint."
 
 #: usr/share/linuxmint/mintreport/reports/100_usrmerge-not-done/MintReportInfo.py:41
 msgid "To convert your system, open a terminal and type:"
@@ -668,8 +673,8 @@ msgstr "Αφαίρεση αντικρουόμενων δεικτών"
 #: usr/share/linuxmint/mintreport/reports/200_xappstatusapplet-blocked/MintReportInfo.py:37
 msgid "The following packages prevent tray icons from working properly:"
 msgstr ""
-"Τα ακόλουθα πακέτα προτρέπουν τις εικόνες του πλαισίου εφαρμογών από το να "
-"λειτουργήσουν σωστά:"
+"Τα ακόλουθα πακέτα εμποδίζουν την εύρυθμη λειτουργία των εικονιδίων "
+"συστήματος:"
 
 #: usr/share/linuxmint/mintreport/reports/200_xappstatusapplet-blocked/MintReportInfo.py:39
 msgid "Note: You will need to log out after removing them."
@@ -688,16 +693,16 @@ msgid ""
 "The following localization packages are missing to properly support your "
 "language:"
 msgstr ""
-"Τα ακόλουθα πακέτα τοπικοποίησης λείπουν για τη σωστή υποστήριξη της γλώσσας "
-"σας:"
+"Απουσιάζουν τα ακόλουθα πακέτα τοπικής προσαρμογής, που είναι απαραίτητα για "
+"τη σωστή υποστήριξη της γλώσσας σας:"
 
 #: usr/share/linuxmint/mintreport/reports/500_install-language-packs/MintReportInfo.py:48
 msgid "Install the Language Packs"
-msgstr "Εγκαταστήστε τα Πακέτα Γλώσσας"
+msgstr "Εγκατάσταση των γλωσσικών πακέτων"
 
 #: usr/share/linuxmint/mintreport/reports/900_drivers/MintReportInfo.py:19
 msgid "Install hardware drivers"
-msgstr "Εγκαταστήστε οδηγούς υλισμικού"
+msgstr "Εγκατάσταση προγραμμάτων οδήγησης"
 
 #: usr/share/linuxmint/mintreport/reports/900_drivers/MintReportInfo.py:41
 msgid "Unknown"
@@ -710,8 +715,8 @@ msgstr "%s (άγνωστο)"
 
 #: usr/share/linuxmint/mintreport/reports/900_drivers/MintReportInfo.py:100
 msgid "Hardware drivers are available for the following devices:"
-msgstr "Οδηγοί υλισμικού είναι διαθέσιμοι για τις ακόλουθες συσκευές:"
+msgstr "Διατίθενται προγράμματα οδήγησης υλικού για τις ακόλουθες συσκευές:"
 
 #: usr/share/linuxmint/mintreport/reports/900_drivers/MintReportInfo.py:107
 msgid "Launch the Driver Manager"
-msgstr "Εκκινήστε τον Διαχειριστή Οδηγών"
+msgstr "Εκκίνηση της Διαχείρισης προγραμμάτων οδήγησης"

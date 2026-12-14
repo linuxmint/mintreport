@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: 2026-11-12 13:58+0000\n"
-"PO-Revision-Date: 2026-01-25 16:19+0000\n"
-"Last-Translator: Danut Hintariu <Unknown>\n"
+"PO-Revision-Date: 2026-12-04 10:01+0000\n"
+"Last-Translator: Elias Barbu <Unknown>\n"
 "Language-Team: Romanian <ro@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0: (((n % 100 > 19) || ((n % 100 "
 "== 0) && (n != 0))) ? 2: 1));\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:00+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:48+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 "Language: ro\n"
 
 #: usr/lib/linuxmint/mintreport/app.py:133
@@ -83,7 +83,7 @@ msgstr "GB"
 #: usr/lib/linuxmint/mintreport/app.py:387
 #: usr/lib/linuxmint/mintreport/app.py:389
 msgid "Storage"
-msgstr ""
+msgstr "Stocare"
 
 #: usr/lib/linuxmint/mintreport/app.py:394
 msgid "Desktop Environment"
@@ -218,7 +218,7 @@ msgstr "Mod de pornire"
 #: usr/lib/linuxmint/mintreport/bios.py:49
 #: usr/lib/linuxmint/mintreport/bios.py:56
 msgid "Secure Boot"
-msgstr ""
+msgstr "Secure Boot"
 
 #: usr/lib/linuxmint/mintreport/bios.py:45
 #: usr/lib/linuxmint/mintreport/bios.py:56
@@ -234,25 +234,25 @@ msgstr "Activat"
 #: usr/lib/linuxmint/mintreport/bios.py:52
 #: usr/lib/linuxmint/mintreport/bios.py:54
 msgid "Secure Boot mode"
-msgstr ""
+msgstr "Modul Secure Boot"
 
 #: usr/lib/linuxmint/mintreport/bios.py:52
 msgid "Setup Mode (keys not enrolled)"
-msgstr ""
+msgstr "Mod de configurare (chei neînrolate)"
 
 #: usr/lib/linuxmint/mintreport/bios.py:54
 msgid "User Mode (normal)"
-msgstr ""
+msgstr "Mod de utilizator (normal)"
 
 #: usr/lib/linuxmint/mintreport/bios.py:62
 #: usr/lib/linuxmint/mintreport/gpu.py:218
 #, python-format
 msgid "Enabled (%s)"
-msgstr ""
+msgstr "Activat (%s)"
 
 #: usr/lib/linuxmint/mintreport/bios.py:63
 msgid "Virtualization"
-msgstr ""
+msgstr "Virtualizare"
 
 #: usr/lib/linuxmint/mintreport/bios.py:67
 #: usr/lib/linuxmint/mintreport/gpu.py:221
@@ -263,11 +263,11 @@ msgstr "Nume"
 #: usr/lib/linuxmint/mintreport/gpu.py:190
 #: usr/lib/linuxmint/mintreport/gpu.py:216
 msgid "Disabled (Software rendering)"
-msgstr ""
+msgstr "Dezactivat (randare software)"
 
 #: usr/lib/linuxmint/mintreport/gpu.py:200
 msgid "Default GPU"
-msgstr ""
+msgstr "GPU implicit"
 
 #: usr/lib/linuxmint/mintreport/gpu.py:201
 msgid "Hardware Acceleration"
@@ -288,11 +288,11 @@ msgstr "Versiune driver"
 
 #: usr/lib/linuxmint/mintreport/gpu.py:230
 msgid "Video Playback"
-msgstr ""
+msgstr "Redare video"
 
 #: usr/lib/linuxmint/mintreport/pci.py:255
 msgid "Bus"
-msgstr ""
+msgstr "Magistrală"
 
 #: usr/lib/linuxmint/mintreport/pci.py:263
 msgid "Type"
@@ -309,28 +309,28 @@ msgstr "ID"
 
 #: usr/lib/linuxmint/mintreport/pci.py:321
 msgid "Copy the ID"
-msgstr ""
+msgstr "Copiază ID-ul"
 
 #: usr/lib/linuxmint/mintreport/pci.py:322
 msgid "Copy the entire row"
-msgstr ""
+msgstr "Copiază tot rândul"
 
 #: usr/lib/linuxmint/mintreport/pci.py:352
 #: usr/lib/linuxmint/mintreport/usb.py:355
 msgid "Device ID copied"
-msgstr ""
+msgstr "ID dispozitiv copiat"
 
 #: usr/lib/linuxmint/mintreport/pci.py:352
 msgid "The device ID was copied into your clipboard."
-msgstr ""
+msgstr "ID-ul dispozitivului a fost copiat în clipboard."
 
 #: usr/lib/linuxmint/mintreport/pci.py:362
 msgid "Device information copied"
-msgstr ""
+msgstr "Informații dispozitiv copiate"
 
 #: usr/lib/linuxmint/mintreport/pci.py:362
 msgid "The device information was copied into your clipboard."
-msgstr ""
+msgstr "Informațiile despre dispozitiv au fost copiate în clipboard."
 
 #: usr/lib/linuxmint/mintreport/tray.py:58
 msgid "Show System Reports"
@@ -359,12 +359,12 @@ msgstr "Se instalează actualizări automate."
 #: usr/lib/linuxmint/mintreport/usb.py:40
 #, python-format
 msgid "%d Gbps"
-msgstr ""
+msgstr "%d Gbps"
 
 #: usr/lib/linuxmint/mintreport/usb.py:42
 #, python-format
 msgid "%s Mbps"
-msgstr ""
+msgstr "%s Mbps"
 
 #: usr/lib/linuxmint/mintreport/usb.py:168
 msgid "Speed"
@@ -372,27 +372,28 @@ msgstr "Viteză"
 
 #: usr/lib/linuxmint/mintreport/usb.py:176
 msgid "Power"
-msgstr ""
+msgstr "Alimentare"
 
 #: usr/lib/linuxmint/mintreport/usb.py:267
 #, python-format
 msgid "USB %(version)s controller (Bus #%(number)s) – Max speed: %(speed)s"
 msgstr ""
+"Controler USB %(version)s (Magistrala #%(number)s) – Viteză maximă: %(speed)s"
 
 #: usr/lib/linuxmint/mintreport/usb.py:285
 #: usr/lib/linuxmint/mintreport/usb.py:288
 #, python-format
 msgid "%d mA"
-msgstr ""
+msgstr "%d mA"
 
 #: usr/lib/linuxmint/mintreport/usb.py:336
 #, python-format
 msgid "%s mA max"
-msgstr ""
+msgstr "%s mA max"
 
 #: usr/lib/linuxmint/mintreport/usb.py:355
 msgid "The ID of the device was copied into your clipboard."
-msgstr ""
+msgstr "ID-ul dispozitivului a fost copiat în clipboard."
 
 #: generate_desktop_files:26 generate_desktop_files:40
 #: generate_desktop_files:54 generate_desktop_files:68
@@ -432,7 +433,7 @@ msgstr ""
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:6
 msgid "Note: Double-click a device to copy its ID"
-msgstr ""
+msgstr "Notă: Faceți dublu clic pe un dispozitiv pentru a-i copia ID-ul"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:7
 msgid "USB"
@@ -467,7 +468,7 @@ msgstr ""
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:16
 msgid "Crash Reports"
-msgstr ""
+msgstr "Rapoarte de eroare"
 
 #: usr/share/linuxmint/mintreport/mintreport.ui.h:17
 msgid "Stack Trace"
