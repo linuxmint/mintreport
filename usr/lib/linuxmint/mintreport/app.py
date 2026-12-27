@@ -780,7 +780,7 @@ class MintReportWindow():
 
         # Archive the crash report - exclude the CoreDump as it can be very big (close to 1GB)
         os.chdir(TMP_DIR)
-        subprocess.call(["tar", "caf", CRASH_ARCHIVE, "crash", "--exclude", "CoreDump"])
+        subprocess.call(["tar", "caf", CRASH_ARCHIVE, "--exclude", "CoreDump", "crash"])
 
         self.on_unpack_crash_report_finished()
 
