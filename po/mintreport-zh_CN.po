@@ -366,7 +366,7 @@ msgstr "功率"
 #: usr/lib/linuxmint/mintreport/usb.py:267
 #, python-format
 msgid "USB %(version)s controller (Bus #%(number)s) – Max speed: %(speed)s"
-msgstr "USB %(version)s 控制器 (Bus #%(number)s) – 最大速度: %(speed)s"
+msgstr "USB %(version)s 控制器（总线 #%(number)s）– 最大速度：%(speed)s"
 
 #: usr/lib/linuxmint/mintreport/usb.py:285
 #: usr/lib/linuxmint/mintreport/usb.py:288
@@ -670,3 +670,399 @@ msgstr "硬件驱动程序适用于以下设备:"
 #: usr/share/linuxmint/mintreport/reports/900_drivers/MintReportInfo.py:107
 msgid "Launch the Driver Manager"
 msgstr "启动驱动程序管理器"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "386"
+msgstr "386"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "3D"
+msgstr "3D"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "486"
+msgstr "486"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "ACCESS bus"
+msgstr "ACCESS 总线"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "ATA"
+msgstr "ATA"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "ATM network"
+msgstr "ATM 网络"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Alpha"
+msgstr "Alpha"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Audio device"
+msgstr "音频设备"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Bridge device"
+msgstr "桥设备"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Broadband"
+msgstr "宽带"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "CANbus"
+msgstr "CAN 总线"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "CardBus bridge"
+msgstr "CardBus 桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Co-processor"
+msgstr "协处理器"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Communication"
+msgstr "通信"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Communication synchronizer"
+msgstr "通信同步器"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Computer telephony device"
+msgstr "计算机电话设备"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Consumer IR"
+msgstr "消费级红外"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "DMA"
+msgstr "DMA"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "DPIO module"
+msgstr "DPIO 模块"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Data acquisition"
+msgstr "数据采集"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Digitizer"
+msgstr "数字化仪"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Display"
+msgstr "显示"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Docking station"
+msgstr "扩展坞"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "EISA bridge"
+msgstr "EISA 桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Encryption"
+msgstr "加密"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Entertainment encr/decr"
+msgstr "娱乐加解密"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Ethernet"
+msgstr "以太网"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Ethernet (802.11a/b/g)"
+msgstr "无线以太网（802.11a/b/g）"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "FDDI network"
+msgstr "FDDI 网络"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Fibre Channel"
+msgstr "光纤通道"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "FireWire (IEEE 1394)"
+msgstr "FireWire（IEEE 1394）"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Flash"
+msgstr "闪存"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Floppy disk"
+msgstr "软盘"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Gameport"
+msgstr "游戏端口"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Host bridge"
+msgstr "主机桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "I2O"
+msgstr "I2O"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "IDE interface"
+msgstr "IDE 接口"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "IOMMU"
+msgstr "IOMMU"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "IPI bus"
+msgstr "IPI 总线"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "IPMI"
+msgstr "IPMI"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "ISA bridge"
+msgstr "ISA 桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "ISDN"
+msgstr "ISDN"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "InfiniBand"
+msgstr "InfiniBand"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "InfiniBand to PCI host bridge"
+msgstr "InfiniBand 到 PCI 主机桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Input device"
+msgstr "输入设备"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Keyboard"
+msgstr "键盘"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "MIPS"
+msgstr "MIPS"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Mass storage"
+msgstr "大容量存储"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "MicroChannel bridge"
+msgstr "微通道桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Modem"
+msgstr "调制解调器"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Mouse"
+msgstr "鼠标"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Multimedia"
+msgstr "多媒体"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Multimedia audio"
+msgstr "多媒体音频"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Multimedia video"
+msgstr "多媒体视频"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Multiport serial"
+msgstr "多端口串行"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "NVME"
+msgstr "NVMe"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Network"
+msgstr "网络"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Network and computing encr/decr"
+msgstr "网络与计算加解密"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Non-VGA unclassified device"
+msgstr "非 VGA 未分类设备"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "NuBus bridge"
+msgstr "NuBus 桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "PCI bridge"
+msgstr "PCI 桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "PCI hot-plug"
+msgstr "PCI 热插拔"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "PCI-to-PCI bridge"
+msgstr "PCI 到 PCI 桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "PCMCIA bridge"
+msgstr "PCMCIA 桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "PIC"
+msgstr "PIC"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Parallel"
+msgstr "并行"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Pentium"
+msgstr "Pentium"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Pentium Pro"
+msgstr "Pentium Pro"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Performance counters"
+msgstr "性能计数器"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "PowerPC"
+msgstr "PowerPC"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "RACEway bridge"
+msgstr "RACEway 桥"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "RAID bus"
+msgstr "RAID 总线"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "RAM"
+msgstr "内存"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "RF"
+msgstr "射频"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "RTC"
+msgstr "RTC"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "SATA"
+msgstr "SATA"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "SCSI storage"
+msgstr "SCSI 存储"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "SD Host"
+msgstr "SD 主机控制器"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "SERCOS"
+msgstr "SERCOS"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "SMBus"
+msgstr "SMBus"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "SSA"
+msgstr "SSA"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Satellite TV"
+msgstr "卫星电视"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Satellite audio"
+msgstr "卫星音频"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Satellite data"
+msgstr "卫星数据"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Satellite voice"
+msgstr "卫星语音"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Scanner"
+msgstr "扫描仪"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Serial"
+msgstr "串行"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Serial Attached SCSI"
+msgstr "串行连接 SCSI（SAS）"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Serial bus"
+msgstr "串行总线"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Signal processing management"
+msgstr "信号处理管理"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "System peripheral"
+msgstr "系统外设"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Timer"
+msgstr "定时器"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Token ring network"
+msgstr "令牌环网络"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "VGA compatible"
+msgstr "VGA 兼容"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "VGA compatible unclassified device"
+msgstr "VGA 兼容未分类设备"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "Wireless"
+msgstr "无线"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "XGA compatible"
+msgstr "XGA 兼容"
+
+#: usr/lib/linuxmint/mintreport/pci.py
+msgid "iRDA"
+msgstr "IrDA"

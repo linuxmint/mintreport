@@ -10,147 +10,149 @@ import xapp.util
 
 _ = xapp.util.l10n("mintreport")
 
+N_ = lambda x: x
+
 COL_FULL, COL_ICON, COL_ACTIVE, COL_BUS, COL_TYPE, COL_VENDOR, COL_NAME, COL_ID, COL_DRIVER = range(9)
 
 PCI_CLASS_MAP = {
     # 00h — Unclassified
-    (0x00, 0x00): "Non-VGA unclassified device",
-    (0x00, 0x01): "VGA compatible unclassified device",
+    (0x00, 0x00): N_("Non-VGA unclassified device"),
+    (0x00, 0x01): N_("VGA compatible unclassified device"),
 
     # 01h — Mass storage
-    (0x01, 0x00): "SCSI storage",
-    (0x01, 0x01): "IDE interface",
-    (0x01, 0x02): "Floppy disk",
-    (0x01, 0x03): "IPI bus",
-    (0x01, 0x04): "RAID bus",
-    (0x01, 0x05): "ATA",
-    (0x01, 0x06): "SATA",
-    (0x01, 0x07): "Serial Attached SCSI",
-    (0x01, 0x08): "NVME",
-    (0x01, 0x80): "Mass storage",
+    (0x01, 0x00): N_("SCSI storage"),
+    (0x01, 0x01): N_("IDE interface"),
+    (0x01, 0x02): N_("Floppy disk"),
+    (0x01, 0x03): N_("IPI bus"),
+    (0x01, 0x04): N_("RAID bus"),
+    (0x01, 0x05): N_("ATA"),
+    (0x01, 0x06): N_("SATA"),
+    (0x01, 0x07): N_("Serial Attached SCSI"),
+    (0x01, 0x08): N_("NVME"),
+    (0x01, 0x80): N_("Mass storage"),
 
     # 02h — Network
-    (0x02, 0x00): "Ethernet",
-    (0x02, 0x01): "Token ring network",
-    (0x02, 0x02): "FDDI network",
-    (0x02, 0x03): "ATM network",
-    (0x02, 0x04): "ISDN",
-    (0x02, 0x80): "Network",
+    (0x02, 0x00): N_("Ethernet"),
+    (0x02, 0x01): N_("Token ring network"),
+    (0x02, 0x02): N_("FDDI network"),
+    (0x02, 0x03): N_("ATM network"),
+    (0x02, 0x04): N_("ISDN"),
+    (0x02, 0x80): N_("Network"),
 
     # 03h — Display
-    (0x03, 0x00): "VGA compatible",
-    (0x03, 0x01): "XGA compatible",
-    (0x03, 0x02): "3D",
-    (0x03, 0x80): "Display",
+    (0x03, 0x00): N_("VGA compatible"),
+    (0x03, 0x01): N_("XGA compatible"),
+    (0x03, 0x02): N_("3D"),
+    (0x03, 0x80): N_("Display"),
 
     # 04h — Multimedia
-    (0x04, 0x00): "Multimedia video",
-    (0x04, 0x01): "Multimedia audio",
-    (0x04, 0x02): "Computer telephony device",
-    (0x04, 0x03): "Audio device",
-    (0x04, 0x80): "Multimedia",
+    (0x04, 0x00): N_("Multimedia video"),
+    (0x04, 0x01): N_("Multimedia audio"),
+    (0x04, 0x02): N_("Computer telephony device"),
+    (0x04, 0x03): N_("Audio device"),
+    (0x04, 0x80): N_("Multimedia"),
 
     # 05h — Memory
-    (0x05, 0x00): "RAM",
-    (0x05, 0x01): "Flash",
-    (0x05, 0x80): "Memory",
+    (0x05, 0x00): N_("RAM"),
+    (0x05, 0x01): N_("Flash"),
+    (0x05, 0x80): N_("Memory"),
 
     # 06h — Bridge device
-    (0x06, 0x00): "Host bridge",
-    (0x06, 0x01): "ISA bridge",
-    (0x06, 0x02): "EISA bridge",
-    (0x06, 0x03): "MicroChannel bridge",
-    (0x06, 0x04): "PCI bridge",
-    (0x06, 0x05): "PCMCIA bridge",
-    (0x06, 0x06): "NuBus bridge",
-    (0x06, 0x07): "CardBus bridge",
-    (0x06, 0x08): "RACEway bridge",
-    (0x06, 0x09): "PCI-to-PCI bridge",
-    (0x06, 0x0A): "InfiniBand to PCI host bridge",
-    (0x06, 0x80): "Bridge device",
+    (0x06, 0x00): N_("Host bridge"),
+    (0x06, 0x01): N_("ISA bridge"),
+    (0x06, 0x02): N_("EISA bridge"),
+    (0x06, 0x03): N_("MicroChannel bridge"),
+    (0x06, 0x04): N_("PCI bridge"),
+    (0x06, 0x05): N_("PCMCIA bridge"),
+    (0x06, 0x06): N_("NuBus bridge"),
+    (0x06, 0x07): N_("CardBus bridge"),
+    (0x06, 0x08): N_("RACEway bridge"),
+    (0x06, 0x09): N_("PCI-to-PCI bridge"),
+    (0x06, 0x0A): N_("InfiniBand to PCI host bridge"),
+    (0x06, 0x80): N_("Bridge device"),
 
     # 07h — Simple communication
-    (0x07, 0x00): "Serial",
-    (0x07, 0x01): "Parallel",
-    (0x07, 0x02): "Multiport serial",
-    (0x07, 0x03): "Modem",
-    (0x07, 0x80): "Communication",
+    (0x07, 0x00): N_("Serial"),
+    (0x07, 0x01): N_("Parallel"),
+    (0x07, 0x02): N_("Multiport serial"),
+    (0x07, 0x03): N_("Modem"),
+    (0x07, 0x80): N_("Communication"),
 
     # 08h — Base system peripheral
-    (0x08, 0x00): "PIC",
-    (0x08, 0x01): "DMA",
-    (0x08, 0x02): "Timer",
-    (0x08, 0x03): "RTC",
-    (0x08, 0x04): "PCI hot-plug",
-    (0x08, 0x05): "SD Host",
-    (0x08, 0x06): "IOMMU",
-    (0x08, 0x80): "System peripheral",
+    (0x08, 0x00): N_("PIC"),
+    (0x08, 0x01): N_("DMA"),
+    (0x08, 0x02): N_("Timer"),
+    (0x08, 0x03): N_("RTC"),
+    (0x08, 0x04): N_("PCI hot-plug"),
+    (0x08, 0x05): N_("SD Host"),
+    (0x08, 0x06): N_("IOMMU"),
+    (0x08, 0x80): N_("System peripheral"),
 
     # 09h — Input device
-    (0x09, 0x00): "Keyboard",
-    (0x09, 0x01): "Digitizer",
-    (0x09, 0x02): "Mouse",
-    (0x09, 0x03): "Scanner",
-    (0x09, 0x04): "Gameport",
-    (0x09, 0x80): "Input device",
+    (0x09, 0x00): N_("Keyboard"),
+    (0x09, 0x01): N_("Digitizer"),
+    (0x09, 0x02): N_("Mouse"),
+    (0x09, 0x03): N_("Scanner"),
+    (0x09, 0x04): N_("Gameport"),
+    (0x09, 0x80): N_("Input device"),
 
     # 0Ah — Docking station
-    (0x0A, 0x00): "Docking station",
-    (0x0A, 0x80): "Docking station",
+    (0x0A, 0x00): N_("Docking station"),
+    (0x0A, 0x80): N_("Docking station"),
 
     # 0Bh — Processor
-    (0x0B, 0x00): "386",
-    (0x0B, 0x01): "486",
-    (0x0B, 0x02): "Pentium",
-    (0x0B, 0x03): "Pentium Pro",
-    (0x0B, 0x10): "Alpha",
-    (0x0B, 0x20): "PowerPC",
-    (0x0B, 0x30): "MIPS",
-    (0x0B, 0x40): "Co-processor",
-    (0x0B, 0x80): "Processor",
+    (0x0B, 0x00): N_("386"),
+    (0x0B, 0x01): N_("486"),
+    (0x0B, 0x02): N_("Pentium"),
+    (0x0B, 0x03): N_("Pentium Pro"),
+    (0x0B, 0x10): N_("Alpha"),
+    (0x0B, 0x20): N_("PowerPC"),
+    (0x0B, 0x30): N_("MIPS"),
+    (0x0B, 0x40): N_("Co-processor"),
+    (0x0B, 0x80): N_("Processor"),
 
     # 0Ch — Serial bus
-    (0x0C, 0x00): "FireWire (IEEE 1394)",
-    (0x0C, 0x01): "ACCESS bus",
-    (0x0C, 0x02): "SSA",
-    (0x0C, 0x03): "USB",
-    (0x0C, 0x04): "Fibre Channel",
-    (0x0C, 0x05): "SMBus",
-    (0x0C, 0x06): "InfiniBand",
-    (0x0C, 0x07): "IPMI",
-    (0x0C, 0x08): "SERCOS",
-    (0x0C, 0x09): "CANbus",
-    (0x0C, 0x80): "Serial bus",
+    (0x0C, 0x00): N_("FireWire (IEEE 1394)"),
+    (0x0C, 0x01): N_("ACCESS bus"),
+    (0x0C, 0x02): N_("SSA"),
+    (0x0C, 0x03): N_("USB"),
+    (0x0C, 0x04): N_("Fibre Channel"),
+    (0x0C, 0x05): N_("SMBus"),
+    (0x0C, 0x06): N_("InfiniBand"),
+    (0x0C, 0x07): N_("IPMI"),
+    (0x0C, 0x08): N_("SERCOS"),
+    (0x0C, 0x09): N_("CANbus"),
+    (0x0C, 0x80): N_("Serial bus"),
 
     # 0Dh — Wireless
-    (0x0D, 0x00): "iRDA",
-    (0x0D, 0x01): "Consumer IR",
-    (0x0D, 0x10): "RF",
-    (0x0D, 0x11): "Bluetooth",
-    (0x0D, 0x12): "Broadband",
-    (0x0D, 0x20): "Ethernet (802.11a/b/g)",
-    (0x0D, 0x80): "Wireless",
+    (0x0D, 0x00): N_("iRDA"),
+    (0x0D, 0x01): N_("Consumer IR"),
+    (0x0D, 0x10): N_("RF"),
+    (0x0D, 0x11): N_("Bluetooth"),
+    (0x0D, 0x12): N_("Broadband"),
+    (0x0D, 0x20): N_("Ethernet (802.11a/b/g)"),
+    (0x0D, 0x80): N_("Wireless"),
 
     # 0Eh — Intelligent I/O
-    (0x0E, 0x00): "I2O",
+    (0x0E, 0x00): N_("I2O"),
 
     # 0Fh — Satellite communication
-    (0x0F, 0x01): "Satellite TV",
-    (0x0F, 0x02): "Satellite audio",
-    (0x0F, 0x03): "Satellite voice",
-    (0x0F, 0x04): "Satellite data",
+    (0x0F, 0x01): N_("Satellite TV"),
+    (0x0F, 0x02): N_("Satellite audio"),
+    (0x0F, 0x03): N_("Satellite voice"),
+    (0x0F, 0x04): N_("Satellite data"),
 
     # 10h — Encryption / decryption
-    (0x10, 0x00): "Network and computing encr/decr",
-    (0x10, 0x10): "Entertainment encr/decr",
-    (0x10, 0x80): "Encryption",
+    (0x10, 0x00): N_("Network and computing encr/decr"),
+    (0x10, 0x10): N_("Entertainment encr/decr"),
+    (0x10, 0x80): N_("Encryption"),
 
     # 11h — Data acquisition / signal processing
-    (0x11, 0x00): "DPIO module",
-    (0x11, 0x01): "Performance counters",
-    (0x11, 0x10): "Communication synchronizer",
-    (0x11, 0x20): "Signal processing management",
-    (0x11, 0x80): "Data acquisition",
+    (0x11, 0x00): N_("DPIO module"),
+    (0x11, 0x01): N_("Performance counters"),
+    (0x11, 0x10): N_("Communication synchronizer"),
+    (0x11, 0x20): N_("Signal processing management"),
+    (0x11, 0x80): N_("Data acquisition"),
 }
 
 def get_icon_for_device(info):
@@ -382,7 +384,7 @@ class PCIListWidget(Gtk.Box):
             self.store.set_value(iter_, COL_ICON, d["icon"])
             self.store.set_value(iter_, COL_NAME, name)
             self.store.set_value(iter_, COL_BUS, d['address'])
-            self.store.set_value(iter_, COL_TYPE, d['class'])
+            self.store.set_value(iter_, COL_TYPE, _(d['class']))
             self.store.set_value(iter_, COL_VENDOR, vendor)
             self.store.set_value(iter_, COL_ACTIVE, d["active"])
             self.store.set_value(iter_, COL_ID, d["id_string"])
