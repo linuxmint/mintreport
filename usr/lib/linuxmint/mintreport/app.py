@@ -713,9 +713,13 @@ class MintReportWindow():
         if os.path.exists("/etc/linuxmint/info"):
             shutil.copyfile("/etc/linuxmint/info", "LinuxMintInfo")
 
-        # Produce a list of installed packages
-        with open("Packages", "w") as f:
-            subprocess.call(['dpkg', '-l'], stdout=f)
+        # Produce a list of installed packages (dpkg on Mint/Debian, pacman on Arch)
+        if shutil.which("dpkg"):
+            with open("Packages", "w") as f:
+                subprocess.call(['dpkg', '-l'], stdout=f)
+        elif shutil.which("pacman"):
+            with open("Packages", "w") as f:
+                subprocess.call(['pacman', '-Q'], stdout=f)
 
         # Produce an Inxi report
         if os.path.exists(TMP_INXI_FILE):
@@ -723,28 +727,34 @@ class MintReportWindow():
 
         executable_path = report.executable
 
-        # Identify bug tracker
+        # Identify bug tracker (dpkg on Mint/Debian, pacman on Arch)
         try:
-            self.bugtracker = "https://bugs.launchpad.net/"
-            output = subprocess.check_output(["dpkg", "-S", executable_path]).decode("utf-8")
-            if ":" in output:
-                output = output.split(":")[0]
-                # Check if -dbg package is missing
-                dbg_name = "%s-dbg" % output
-                if dbg_name in self.cache and not self.cache[dbg_name].is_installed:
-                    self.buffer.set_text(_("The debug symbols are missing for %(program)s.\nPlease install %(package)s.") % {'program':output, 'package':dbg_name})
-                    self.on_unpack_crash_report_finished()
-                    return
+            if shutil.which("dpkg"):
+                self.bugtracker = "https://bugs.launchpad.net/"
+                output = subprocess.check_output(["dpkg", "-S", executable_path]).decode("utf-8")
+                if ":" in output:
+                    output = output.split(":")[0]
+                    # Check if -dbg package is missing
+                    dbg_name = "%s-dbg" % output
+                    if dbg_name in self.cache and not self.cache[dbg_name].is_installed:
+                        self.buffer.set_text(_("The debug symbols are missing for %(program)s.\nPlease install %(package)s.") % {'program':output, 'package':dbg_name})
+                        self.on_unpack_crash_report_finished()
+                        return
 
-                if "mate" in output or output in ["caja", "atril", "pluma", "engrampa", "eom"]:
-                    self.bugtracker = "https://github.com/mate-desktop/%s/issues" % output
-                elif output in self.cache:
-                    pkg = self.cache[output]
-                    self.bugtracker = "https://bugs.launchpad.net/%s" % output
-                    for origin in pkg.installed.origins:
-                        if origin.origin == "linuxmint":
-                            self.bugtracker = "https://github.com/linuxmint/%s/issues" % output
-                            break
+                    if "mate" in output or output in ["caja", "atril", "pluma", "engrampa", "eom"]:
+                        self.bugtracker = "https://github.com/mate-desktop/%s/issues" % output
+                    elif output in self.cache:
+                        pkg = self.cache[output]
+                        self.bugtracker = "https://bugs.launchpad.net/%s" % output
+                        for origin in pkg.installed.origins:
+                            if origin.origin == "linuxmint":
+                                self.bugtracker = "https://github.com/linuxmint/%s/issues" % output
+                                break
+            elif shutil.which("pacman"):
+                self.bugtracker = "https://gitlab.archlinux.org/"
+                # Verify the executable belongs to an installed package
+                subprocess.check_output(["pacman", "-Qo", executable_path],
+                                        stderr=subprocess.DEVNULL)
         except:
             self.buffer.set_text(_("The package providing %s could not be found.\nIf you want to generate a stack trace for this crash report, please reinstall it.") % executable_path)
             self.on_unpack_crash_report_finished()
