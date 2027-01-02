@@ -1,24 +1,69 @@
 #!/usr/bin/python3
-import apt
 import argparse
 import datetime
-import gi
 import json
 import os
 import platform
-import setproctitle
 import shutil
 import subprocess
 import sys
 import threading
+
+# Fedora port: support running directly from the source tree
+# (e.g. "python3 usr/lib/linuxmint/mintreport/app.py" inside /tmp/mintreport)
+# NOTE: must run before importing gi/xapp — GLib caches XDG_DATA_DIRS early
+_APP_DIR = os.path.dirname(os.path.abspath(__file__))
+# <app dir>/../../.. = <project>/usr (or /usr when installed) → data lives in <...>/share
+_PROJECT_DATA_ROOT = os.path.abspath(os.path.join(_APP_DIR, "..", "..", "..", "share"))
+
+if os.path.isdir(_PROJECT_DATA_ROOT):
+    # Compile the bundled GSettings schema so Gio.Settings() can find it
+    _schemas_dir = os.path.join(_PROJECT_DATA_ROOT, "glib-2.0", "schemas")
+    if os.path.isdir(_schemas_dir) and \
+            not os.path.exists(os.path.join(_schemas_dir, "gschemas.compiled")):
+        try:
+            subprocess.run(["glib-compile-schemas", _schemas_dir], check=False)
+        except Exception as e:
+            print("Could not compile glib schemas: %s" % e)
+    # Make the bundled data (ui files, icons, schemas) visible to GLib/GSettings
+    _xdg_data_dirs = os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share")
+    if _PROJECT_DATA_ROOT not in _xdg_data_dirs.split(":"):
+        os.environ["XDG_DATA_DIRS"] = _PROJECT_DATA_ROOT + ":" + _xdg_data_dirs
+
+# Fedora port: apt (python3-apt) only exists on Debian-based systems
+try:
+    import apt
+except ImportError:
+    apt = None
+
+
+# Fedora port: make setproctitle optional
+try:
+    import setproctitle
+except ImportError:
+    setproctitle = None
+
+
 import xapp.SettingsWidgets as Xs
 import xapp.threading as xt
 import xapp.util
 
+import gi
 gi.require_version("Gtk", "3.0")
-gi.require_version('GtkSource', '3.0')
 gi.require_version('XApp', '1.0')
-from gi.repository import Gtk, Gdk, GtkSource, Gio, GLib
+
+# Fedora port: GtkSource introspection version differs across distros
+# (Mint: "3.0", Fedora 45+: "4" / "5" without the ".0" suffix)
+GtkSource = None
+for _gs_ver in ("3.0", "4.0", "4"):
+    try:
+        gi.require_version("GtkSource", _gs_ver)
+        from gi.repository import GtkSource
+        break
+    except (ValueError, ImportError):
+        continue
+
+from gi.repository import Gtk, Gdk, Gio, GLib
 
 from common import InfoReportContainer, DATA_DIR, INFO_DIR, prefix_version, read_dmi, clean_brand
 from bios import BIOSListWidget
@@ -27,10 +72,11 @@ from usb import USBListWidget
 from gpu import GPUListWidget
 
 
-setproctitle.setproctitle("mintreport")
+if setproctitle is not None:
+    setproctitle.setproctitle("mintreport")
 _ = xapp.util.l10n("mintreport")
 
-TMP_DIR = "/tmp/mintreport"
+TMP_DIR = "/tmp/mintreport-app"
 TMP_INFO_DIR = os.path.join(TMP_DIR, "reports")
 TMP_INXI_FILE = os.path.join(TMP_DIR, "inxi")
 
@@ -188,8 +234,11 @@ class MintReportWindow():
         )
 
         self._cache = None
-        # Set the Glade file
+        # Set the Glade file (prefer the source tree when running uninstalled)
         gladefile = "/usr/share/linuxmint/mintreport/mintreport.ui"
+        _local_glade = os.path.join(_PROJECT_DATA_ROOT, "linuxmint", "mintreport", "mintreport.ui")
+        if os.path.exists(_local_glade):
+            gladefile = _local_glade
         self.builder = Gtk.Builder()
         self.builder.set_translation_domain("mintreport")
         self.builder.add_from_file(gladefile)
@@ -248,11 +297,17 @@ class MintReportWindow():
         self.model_crashes.set_sort_func(COL_CRASH_DATE, sort_by_date)
         self.treeview_crashes.set_model(self.model_crashes)
 
-        self.buffer = GtkSource.Buffer()
-        self.language_manager = GtkSource.LanguageManager()
-        style_manager = GtkSource.StyleSchemeManager()
-        self.buffer.set_style_scheme(style_manager.get_scheme("oblivion"))
-        self.sourceview = GtkSource.View.new_with_buffer(self.buffer)
+        if GtkSource is not None:
+            self.buffer = GtkSource.Buffer()
+            self.language_manager = GtkSource.LanguageManager()
+            style_manager = GtkSource.StyleSchemeManager()
+            self.buffer.set_style_scheme(style_manager.get_scheme("oblivion"))
+            self.sourceview = GtkSource.View.new_with_buffer(self.buffer)
+        else:
+            # Fedora port: fall back to plain Gtk.TextView without GtkSource
+            self.buffer = Gtk.TextBuffer()
+            self.language_manager = None
+            self.sourceview = Gtk.TextView.new_with_buffer(self.buffer)
         self.builder.get_object("scrolledwindow_crash").add(self.sourceview)
         self.sourceview.show()
 
@@ -361,13 +416,27 @@ class MintReportWindow():
         if 'cpu_cores' in procInfos:
             processorName = processorName + " \u00D7 " + procInfos['cpu_cores']
 
-        with open("/etc/linuxmint/info") as f:
-            config = dict([line.strip().split("=") for line in f])
-        distribution = "Linux Mint"
-        if os.path.exists("/usr/share/doc/debian-system-adjustments/copyright"):
-            distribution = "LMDE"
-        release = config['RELEASE']
-        edition = config['EDITION'].replace('"', '')
+        # Fedora port: read the distribution info from /etc/os-release when
+        # /etc/linuxmint/info is not available
+        if os.path.exists("/etc/linuxmint/info"):
+            with open("/etc/linuxmint/info") as f:
+                config = dict([line.strip().split("=") for line in f if "=" in line])
+            distribution = "Linux Mint"
+            if os.path.exists("/usr/share/doc/debian-system-adjustments/copyright"):
+                distribution = "LMDE"
+            release = config['RELEASE']
+            edition = config['EDITION'].replace('"', '')
+        else:
+            config = {}
+            with open("/etc/os-release") as f:
+                for line in f:
+                    line = line.strip()
+                    if "=" in line and not line.startswith("#"):
+                        key, value = line.split("=", 1)
+                        config[key.strip()] = value.strip().strip('"')
+            distribution = config.get("NAME", "Linux")
+            release = config.get("VERSION_ID", "")
+            edition = config.get("VARIANT", "") or config.get("PRETTY_NAME", "")
         architecture = "64-bit"
         if platform.machine() not in ["x86_64", "aarch64"]:
             architecture = "32-bit"
@@ -389,8 +458,11 @@ class MintReportWindow():
             infos.append((_("Storage"), diskSize))
 
         desktop = os.getenv("XDG_CURRENT_DESKTOP")
-        if "cinnamon" in desktop.lower():
-            desktop = f"Cinnamon {os.getenv("CINNAMON_VERSION")}"
+        if not desktop:
+            desktop = _("Unknown")
+        elif "cinnamon" in desktop.lower():
+            cinnamon_version = os.getenv("CINNAMON_VERSION")
+            desktop = f"Cinnamon {cinnamon_version}" if cinnamon_version else "Cinnamon"
         infos.append((_("Desktop Environment"), desktop))
 
         display_server_name = "X11"
@@ -447,7 +519,9 @@ class MintReportWindow():
 
     @property
     def cache(self):
-        """Cache data from apt"""
+        """Cache data from apt (apt is not available on Fedora)"""
+        if apt is None:
+            return None
         if self._cache is None:
             # Lazily initialize cache data because it is only used when a crash dump is selected
             # on the 'Crash reports' page
@@ -695,7 +769,8 @@ class MintReportWindow():
         self.localfiles_button.set_sensitive(False)
         self.bugtracker_button.set_sensitive(False)
         self.pastebin_button.set_sensitive(False)
-        self.buffer.set_language(self.language_manager.get_language(""))
+        if self.language_manager is not None:
+            self.buffer.set_language(self.language_manager.get_language(""))
         self.buffer.set_text("")
         os.system("rm -rf %s/*" % UNPACK_DIR)
         model, iter = selection.get_selected()
@@ -713,9 +788,16 @@ class MintReportWindow():
         if os.path.exists("/etc/linuxmint/info"):
             shutil.copyfile("/etc/linuxmint/info", "LinuxMintInfo")
 
-        # Produce a list of installed packages
-        with open("Packages", "w") as f:
-            subprocess.call(['dpkg', '-l'], stdout=f)
+        # Produce a list of installed packages (dpkg on Mint/Debian, rpm on Fedora)
+        try:
+            if shutil.which("dpkg"):
+                with open("Packages", "w") as f:
+                    subprocess.call(['dpkg', '-l'], stdout=f)
+            elif shutil.which("rpm"):
+                with open("Packages", "w") as f:
+                    subprocess.call(['rpm', '-qa'], stdout=f)
+        except Exception as e:
+            print(e)
 
         # Produce an Inxi report
         if os.path.exists(TMP_INXI_FILE):
@@ -723,28 +805,36 @@ class MintReportWindow():
 
         executable_path = report.executable
 
-        # Identify bug tracker
+        # Identify bug tracker (apt/dpkg on Mint, rpm on Fedora)
         try:
-            self.bugtracker = "https://bugs.launchpad.net/"
-            output = subprocess.check_output(["dpkg", "-S", executable_path]).decode("utf-8")
-            if ":" in output:
-                output = output.split(":")[0]
-                # Check if -dbg package is missing
-                dbg_name = "%s-dbg" % output
-                if dbg_name in self.cache and not self.cache[dbg_name].is_installed:
-                    self.buffer.set_text(_("The debug symbols are missing for %(program)s.\nPlease install %(package)s.") % {'program':output, 'package':dbg_name})
-                    self.on_unpack_crash_report_finished()
-                    return
+            if shutil.which("dpkg") and apt is not None:
+                self.bugtracker = "https://bugs.launchpad.net/"
+                output = subprocess.check_output(["dpkg", "-S", executable_path]).decode("utf-8")
+                if ":" in output:
+                    output = output.split(":")[0]
+                    # Check if -dbg package is missing
+                    dbg_name = "%s-dbg" % output
+                    if dbg_name in self.cache and not self.cache[dbg_name].is_installed:
+                        self.buffer.set_text(_("The debug symbols are missing for %(program)s.\nPlease install %(package)s.") % {'program':output, 'package':dbg_name})
+                        self.on_unpack_crash_report_finished()
+                        return
 
-                if "mate" in output or output in ["caja", "atril", "pluma", "engrampa", "eom"]:
-                    self.bugtracker = "https://github.com/mate-desktop/%s/issues" % output
-                elif output in self.cache:
-                    pkg = self.cache[output]
-                    self.bugtracker = "https://bugs.launchpad.net/%s" % output
-                    for origin in pkg.installed.origins:
-                        if origin.origin == "linuxmint":
-                            self.bugtracker = "https://github.com/linuxmint/%s/issues" % output
-                            break
+                    if "mate" in output or output in ["caja", "atril", "pluma", "engrampa", "eom"]:
+                        self.bugtracker = "https://github.com/mate-desktop/%s/issues" % output
+                    elif output in self.cache:
+                        pkg = self.cache[output]
+                        self.bugtracker = "https://bugs.launchpad.net/%s" % output
+                        for origin in pkg.installed.origins:
+                            if origin.origin == "linuxmint":
+                                self.bugtracker = "https://github.com/linuxmint/%s/issues" % output
+                                break
+            elif shutil.which("rpm"):
+                self.bugtracker = "https://bugzilla.redhat.com/"
+                # Verify the executable belongs to an installed package
+                subprocess.check_output(["rpm", "-qf", executable_path],
+                                        stderr=subprocess.DEVNULL)
+            else:
+                raise Exception("no supported package manager found")
         except:
             self.buffer.set_text(_("The package providing %s could not be found.\nIf you want to generate a stack trace for this crash report, please reinstall it.") % executable_path)
             self.on_unpack_crash_report_finished()
@@ -793,7 +883,8 @@ class MintReportWindow():
 
     @xt.run_idle
     def show_stack_info(self, text):
-        self.buffer.set_language(self.language_manager.get_language("gdb-log"))
+        if self.language_manager is not None:
+            self.buffer.set_language(self.language_manager.get_language("gdb-log"))
         self.buffer.set_text(text)
         self.bugtracker_button.set_sensitive(True)
         self.pastebin_button.set_sensitive(True)

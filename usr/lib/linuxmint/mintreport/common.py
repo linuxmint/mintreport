@@ -5,9 +5,24 @@ import os
 import sys
 from pathlib import Path
 
-DATA_DIR = "/usr/share/linuxmint/mintreport"
+# Fedora port: prefer the data dir inside the source tree when running
+# directly from it (e.g. "python3 usr/lib/linuxmint/mintreport/app.py")
+# <app dir>/../../.. = <project>/usr (or /usr when installed)
+_APP_DIR = os.path.dirname(os.path.abspath(__file__))
+_LOCAL_DATA_DIR = os.path.abspath(os.path.join(_APP_DIR, "..", "..", "..", "share", "linuxmint", "mintreport"))
+if os.path.isdir(os.path.join(_LOCAL_DATA_DIR, "reports")):
+    DATA_DIR = _LOCAL_DATA_DIR
+else:
+    DATA_DIR = "/usr/share/linuxmint/mintreport"
 INFO_DIR = os.path.join(DATA_DIR, "reports")
-TMP_DIR = "/tmp/mintreport"
+# NOTE: must not be /tmp/mintreport — that is where the source tree lives on
+# this Fedora test system, and the app wipes TMP_DIR at startup
+TMP_DIR = "/tmp/mintreport-app"
+
+# Expose the bundled 'mintreport' helper module used by the report plugins
+_LOCAL_DIST_PACKAGES = os.path.abspath(os.path.join(_APP_DIR, "..", "..", "..", "lib", "python3", "dist-packages"))
+if os.path.isdir(_LOCAL_DIST_PACKAGES) and _LOCAL_DIST_PACKAGES not in sys.path:
+    sys.path.append(_LOCAL_DIST_PACKAGES)
 
 class InfoReportContainer():
     def __init__(self, uuid, path):
